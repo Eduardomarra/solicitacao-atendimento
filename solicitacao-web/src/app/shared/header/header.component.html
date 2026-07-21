@@ -1,0 +1,41 @@
+<mat-toolbar color="primary" class="header-toolbar">
+      <div class="header-left">
+        <button mat-icon-button (click)="toggleSidebar()" class="menu-btn">
+          <mat-icon>menu</mat-icon>
+        </button>
+
+        <!-- Botão Voltar -->
+        <button *ngIf="showBackButton" mat-icon-button (click)="goBack()" class="back-btn" matTooltip="Voltar para Dashboard">
+          <mat-icon>arrow_back</mat-icon>
+        </button>
+
+        <span class="page-title">{{ pageTitle }}</span>
+      </div>
+
+      <span class="spacer"></span>
+
+      <div class="user-info">
+        <span class="user-name">{{ userName }}</span>
+        <span class="user-role badge bg-info">{{ userRole }}</span>
+      </div>
+
+      <button mat-icon-button [matMenuTriggerFor]="userMenu">
+        <mat-icon>account_circle</mat-icon>
+      </button>
+
+      <mat-menu #userMenu="matMenu">
+        <button mat-menu-item>
+          <mat-icon>person</mat-icon>
+          <span>Meu Perfil</span>
+        </button>
+        <button mat-menu-item>
+          <mat-icon>settings</mat-icon>
+          <span>Configurações</span>
+        </button>
+        <mat-divider></mat-divider>
+        <button mat-menu-item (click)="logout()" class="text-danger">
+          <mat-icon>logout</mat-icon>
+          <span>Sair</span>
+        </button>
+      </mat-menu>
+    </mat-toolbar>

@@ -1,0 +1,23 @@
+.dialog-icon {
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+.w-100 {
+  width: 100%;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -8px;
+}
+
+.col-12 {
+  flex: 0 0 100%;
+  padding: 0 8px;
+}
+
+.g-3 {
+  gap: 16px 0;
+}

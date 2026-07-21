@@ -1,0 +1,205 @@
+<h2 mat-dialog-title>
+  <mat-icon class="dialog-icon">{{ data?.id ? 'edit' : 'add' }}</mat-icon>
+  {{ data?.id ? 'Editar Solicitação' : 'Nova Solicitação' }}
+</h2>
+
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <mat-dialog-content>
+    <!-- Loading -->
+    <div *ngIf="isLoading && data?.id" class="text-center py-4">
+      <mat-spinner diameter="40" class="mx-auto"></mat-spinner>
+      <p class="text-muted mt-3">Carregando solicitação...</p>
+    </div>
+
+    <div *ngIf="!isLoading || !data?.id" class="row g-3">
+      <!-- Cliente (apenas na criação) -->
+      <div class="col-12" *ngIf="!data?.id">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Cliente</mat-label>
+          <mat-select formControlName="clientId">
+            <mat-option *ngFor="let client of clients" [value]="client.id">
+              {{ client.name }} ({{ client.email }})
+            </mat-option>
+          </mat-select>
+          <mat-error *ngIf="hasError('clientId')">
+            {{ getErrorMessage('clientId') }}
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="col-12" *ngIf="data?.id">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Cliente</mat-label>
+          <input matInput [value]="data?.clientName || data?.clientId" disabled>
+        </mat-form-field>
+      </div>
+
+      <!-- Step 1 - Dados Básicos -->
+      <div class="col-12">
+        <h4 class="section-title">Dados da Solicitação</h4>
+      </div>
+
+      <div class="col-md-6">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Tipo de Serviço</mat-label>
+          <mat-select formControlName="serviceType">
+            <mat-option *ngFor="let type of serviceTypes" [value]="type">
+              {{ type | titlecase }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <div class="col-md-6">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Título</mat-label>
+          <input matInput formControlName="title" placeholder="Digite o título da solicitação">
+          <mat-error *ngIf="hasError('title')">
+            {{ getErrorMessage('title') }}
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="col-12">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Descrição</mat-label>
+          <textarea matInput formControlName="description" rows="3"
+                    placeholder="Descreva detalhadamente a solicitação"></textarea>
+          <mat-error *ngIf="hasError('description')">
+            {{ getErrorMessage('description') }}
+          </mat-error>
+          <mat-hint align="end">
+            {{ form.get('description')?.value?.length || 0 }}/1000
+          </mat-hint>
+        </mat-form-field>
+      </div>
+
+      <!-- Step 2 - Endereço -->
+      <div class="col-12">
+        <h4 class="section-title">Endereço</h4>
+      </div>
+
+      <div class="col-md-4">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>CEP</mat-label>
+          <input matInput formControlName="cep" placeholder="00000-000"
+                 (keyup.enter)="buscarCep()">
+          <button mat-icon-button matSuffix (click)="buscarCep()" type="button"
+                  [disabled]="isSearchingCep">
+            <mat-icon *ngIf="!isSearchingCep">search</mat-icon>
+            <mat-spinner *ngIf="isSearchingCep" diameter="20"></mat-spinner>
+          </button>
+        </mat-form-field>
+      </div>
+
+      <div class="col-md-4">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Número</mat-label>
+          <input matInput formControlName="number" placeholder="Número">
+        </mat-form-field>
+      </div>
+
+      <div class="col-md-4">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Complemento</mat-label>
+          <input matInput formControlName="complement" placeholder="Complemento">
+        </mat-form-field>
+      </div>
+
+      <div class="col-md-6">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Logradouro</mat-label>
+          <input matInput formControlName="street" placeholder="Logradouro">
+        </mat-form-field>
+      </div>
+
+      <div class="col-md-6">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Bairro</mat-label>
+          <input matInput formControlName="neighborhood" placeholder="Bairro">
+        </mat-form-field>
+      </div>
+
+      <div class="col-md-6">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Cidade</mat-label>
+          <input matInput formControlName="city" placeholder="Cidade">
+        </mat-form-field>
+      </div>
+
+      <div class="col-md-6">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>UF</mat-label>
+          <mat-select formControlName="state">
+            <mat-option *ngFor="let uf of ufList" [value]="uf">
+              {{ uf }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <!-- Step 3 - Confirmação -->
+      <div class="col-12">
+        <h4 class="section-title">Confirmação</h4>
+      </div>
+
+      <div class="col-md-6">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Prioridade</mat-label>
+          <mat-select formControlName="priority">
+            <mat-option *ngFor="let p of priorities" [value]="p">
+              {{ p | titlecase }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <div class="col-md-6">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Data Preferencial</mat-label>
+          <input matInput [matDatepicker]="picker" formControlName="preferredDate">
+          <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
+      </div>
+
+      <div class="col-md-6">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Valor Estimado</mat-label>
+          <input matInput formControlName="estimatedValue" type="number" step="0.01"
+                 placeholder="0,00">
+          <span matPrefix>R$ </span>
+        </mat-form-field>
+      </div>
+
+      <div class="col-12">
+        <mat-checkbox formControlName="termsAccepted" color="primary">
+          <span class="terms-text">Declaro que aceito os termos e condições</span>
+        </mat-checkbox>
+      </div>
+
+      <!-- Opção de submissão direta -->
+      <div class="col-12" *ngIf="!data?.id || data?.status === 'DRAFT'">
+        <mat-checkbox formControlName="submitDirectly" color="primary">
+          <span class="terms-text">Enviar diretamente para análise</span>
+        </mat-checkbox>
+        <p class="text-muted small mt-1">
+          <mat-icon class="info-icon">info</mat-icon>
+          Se marcado, a solicitação será enviada para análise imediatamente após a criação.
+        </p>
+      </div>
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" (click)="onCancel()" [disabled]="isLoading">
+      Cancelar
+    </button>
+    <button mat-raised-button color="primary" type="submit"
+            [disabled]="form.invalid || isLoading">
+      <mat-spinner *ngIf="isLoading" diameter="20" class="spinner-inline"></mat-spinner>
+      <span *ngIf="!isLoading">{{ data?.id ? 'Atualizar' : 'Criar' }}</span>
+      <span *ngIf="isLoading">Salvando...</span>
+    </button>
+  </mat-dialog-actions>
+</form>

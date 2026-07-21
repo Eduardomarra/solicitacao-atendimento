@@ -1,0 +1,249 @@
+<!-- src/app/features/admin/solicitation-detail/solicitation-detail.component.html -->
+
+<app-admin-header [showBackButton]="true" backRoute="/admin/solicitations"></app-admin-header>
+
+<div class="detail-container">
+  <div class="container-fluid p-4">
+    <!-- Header -->
+    <div class="header-actions d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h1 class="mb-0">{{ solicitation?.title || 'Solicitação' }}</h1>
+        <p class="text-muted small">ID: {{ solicitation?.id }}</p>
+      </div>
+      <div class="d-flex gap-2 flex-wrap">
+        <button mat-stroked-button routerLink="/admin/solicitations">
+          <mat-icon>arrow_back</mat-icon>
+          Voltar
+        </button>
+
+        <!-- Ações baseadas no status -->
+        <ng-container *ngIf="solicitation">
+          <!-- Editar (DRAFT ou SUBMITTED) -->
+          <button mat-raised-button color="primary" (click)="editSolicitation()"
+                  *ngIf="canEdit()">
+            <mat-icon>edit</mat-icon>
+            Editar
+          </button>
+
+          <!-- Iniciar Análise -->
+          <button mat-raised-button color="accent" (click)="startAnalysis()"
+                  *ngIf="canStartAnalysis()">
+            <mat-icon>play_arrow</mat-icon>
+            Iniciar Análise
+          </button>
+
+          <!-- Analisar (IN_REVIEW) -->
+          <button mat-raised-button color="warn" (click)="openAnalysis()"
+                  *ngIf="canAnalyze()" [disabled]="!solicitation">
+            <mat-icon>analytics</mat-icon>
+            Analisar
+          </button>
+
+          <!-- Solicitar Revisão -->
+          <button mat-raised-button color="primary" (click)="requestRevision()"
+                  *ngIf="canRequestRevision()">
+            <mat-icon>rate_review</mat-icon>
+            Solicitar Revisão
+          </button>
+
+          <!-- Excluir -->
+          <button mat-raised-button color="warn" (click)="deleteSolicitation()"
+                  *ngIf="canDelete()">
+            <mat-icon>delete</mat-icon>
+            Excluir
+          </button>
+        </ng-container>
+      </div>
+    </div>
+
+    <!-- Loading -->
+    <div *ngIf="isLoading" class="text-center py-5">
+      <mat-spinner diameter="40" class="mx-auto"></mat-spinner>
+      <p class="text-muted mt-3">Carregando...</p>
+    </div>
+
+    <!-- Conteúdo -->
+    <div *ngIf="!isLoading && solicitation">
+      <!-- Status Card -->
+      <mat-card class="status-card mb-4">
+        <mat-card-content>
+          <div class="row align-items-center">
+            <div class="col-md-4">
+              <div class="status-display">
+                <span class="status-badge large" [ngClass]="getStatusClass(solicitation.status)">
+                  {{ getStatusLabel(solicitation.status) }}
+                </span>
+              </div>
+            </div>
+            <div class="col-md-8">
+              <div class="row text-center">
+                <div class="col-3">
+                  <div class="stat-item">
+                    <div class="stat-value">{{ solicitation.currentStep }}/3</div>
+                    <div class="stat-label">Passo</div>
+                  </div>
+                </div>
+                <div class="col-3">
+                  <div class="stat-item">
+                    <div class="stat-value">{{ solicitation.priority || '-' }}</div>
+                    <div class="stat-label">Prioridade</div>
+                  </div>
+                </div>
+                <div class="col-3">
+                  <div class="stat-item">
+                    <div class="stat-value">{{ solicitation.state || '-' }}</div>
+                    <div class="stat-label">UF</div>
+                  </div>
+                </div>
+                <div class="col-3">
+                  <div class="stat-item">
+                    <div class="stat-value">{{ formatDate(solicitation.createdAt) }}</div>
+                    <div class="stat-label">Criado em</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Detalhes -->
+      <div class="row g-4">
+        <!-- Informações Gerais -->
+        <div class="col-md-6">
+          <mat-card>
+            <mat-card-header>
+              <mat-card-title>Informações Gerais</mat-card-title>
+            </mat-card-header>
+            <mat-divider></mat-divider>
+            <mat-card-content class="pt-3">
+              <div class="info-row">
+                <span class="label">Cliente:</span>
+                <span class="value">{{ solicitation.clientName || solicitation.clientId }}</span>
+              </div>
+              <div class="info-row">
+                <span class="label">Tipo de Serviço:</span>
+                <span class="value">{{ getServiceTypeLabel(solicitation.serviceType) || '-' }}</span>
+              </div>
+              <div class="info-row">
+                <span class="label">Título:</span>
+                <span class="value">{{ solicitation.title || '-' }}</span>
+              </div>
+              <div class="info-row">
+                <span class="label">Descrição:</span>
+                <span class="value description">{{ solicitation.description || '-' }}</span>
+              </div>
+            </mat-card-content>
+          </mat-card>
+        </div>
+
+        <!-- Endereço -->
+        <div class="col-md-6">
+          <mat-card>
+            <mat-card-header>
+              <mat-card-title>Endereço</mat-card-title>
+            </mat-card-header>
+            <mat-divider></mat-divider>
+            <mat-card-content class="pt-3">
+              <div class="info-row">
+                <span class="label">CEP:</span>
+                <span class="value">{{ formatCep(solicitation.cep) }}</span>
+              </div>
+              <div class="info-row">
+                <span class="label">Logradouro:</span>
+                <span class="value">{{ solicitation.street || '-' }}</span>
+              </div>
+              <div class="info-row">
+                <span class="label">Número:</span>
+                <span class="value">{{ solicitation.number || '-' }}</span>
+              </div>
+              <div class="info-row">
+                <span class="label">Complemento:</span>
+                <span class="value">{{ solicitation.complement || '-' }}</span>
+              </div>
+              <div class="info-row">
+                <span class="label">Bairro:</span>
+                <span class="value">{{ solicitation.neighborhood || '-' }}</span>
+              </div>
+              <div class="info-row">
+                <span class="label">Cidade/UF:</span>
+                <span class="value">{{ solicitation.city || '-' }} / {{ solicitation.state || '-' }}</span>
+              </div>
+            </mat-card-content>
+          </mat-card>
+        </div>
+
+        <!-- Dados Adicionais -->
+        <div class="col-md-6">
+          <mat-card>
+            <mat-card-header>
+              <mat-card-title>Dados da Solicitação</mat-card-title>
+            </mat-card-header>
+            <mat-divider></mat-divider>
+            <mat-card-content class="pt-3">
+              <div class="info-row">
+                <span class="label">Prioridade:</span>
+                <span class="value">
+                  <span class="priority-badge" [ngClass]="getPriorityClass(solicitation.priority)">
+                    {{ getPriorityLabel(solicitation.priority) }}
+                  </span>
+                </span>
+              </div>
+              <div class="info-row">
+                <span class="label">Data Preferencial:</span>
+                <span class="value">{{ formatDate(solicitation.preferredDate) }}</span>
+              </div>
+              <div class="info-row">
+                <span class="label">Valor Estimado:</span>
+                <span class="value">{{ formatCurrency(solicitation.estimatedValue) }}</span>
+              </div>
+              <div class="info-row">
+                <span class="label">Termos Aceitos:</span>
+                <span class="value">
+                  <mat-icon [color]="solicitation.termsAccepted ? 'primary' : 'warn'">
+                    {{ solicitation.termsAccepted ? 'check_circle' : 'cancel' }}
+                  </mat-icon>
+                </span>
+              </div>
+            </mat-card-content>
+          </mat-card>
+        </div>
+
+        <!-- Análise -->
+        <div class="col-md-6" *ngIf="hasAnalysis()">
+          <mat-card>
+            <mat-card-header>
+              <mat-card-title>Análise</mat-card-title>
+            </mat-card-header>
+            <mat-divider></mat-divider>
+            <mat-card-content class="pt-3">
+              <div class="info-row" *ngIf="solicitation.analyzedAt">
+                <span class="label">Data da Análise:</span>
+                <span class="value">{{ formatDate(solicitation.analyzedAt) }}</span>
+              </div>
+              <div class="info-row" *ngIf="solicitation.analyzedBy">
+                <span class="label">Analista:</span>
+                <span class="value">{{ solicitation.analyzedBy }}</span>
+              </div>
+              <div class="info-row" *ngIf="solicitation.analysisComment">
+                <span class="label">Comentário:</span>
+                <span class="value description">{{ solicitation.analysisComment }}</span>
+              </div>
+            </mat-card-content>
+          </mat-card>
+        </div>
+      </div>
+    </div>
+
+    <!-- Não encontrado -->
+    <div *ngIf="!isLoading && !solicitation" class="text-center py-5">
+      <mat-icon class="empty-icon">error_outline</mat-icon>
+      <h3 class="mt-3">Solicitação não encontrada</h3>
+      <p class="text-muted">A solicitação que você está procurando não existe ou foi removida.</p>
+      <button mat-raised-button color="primary" routerLink="/admin/solicitations" class="mt-3">
+        <mat-icon>arrow_back</mat-icon>
+        Voltar para lista
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,516 @@
+.analyst-dashboard-container {
+  margin-top: 64px;
+  min-height: calc(100vh - 64px);
+  background: #f5f7fa;
+  padding: 0;
+}
+
+.header-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  h1 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #1a1a2e;
+    margin: 0;
+  }
+
+  .text-muted {
+    color: #6c757d;
+    font-size: 14px;
+    margin: 0;
+  }
+}
+
+// ============================================
+// FILTERS CARD
+// ============================================
+.filters-card {
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+  mat-card-content {
+    padding: 16px 24px;
+  }
+}
+
+// ============================================
+// FILTERS ROW
+// ============================================
+.filters-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.filter-item {
+  &.filter-status {
+    flex: 1;
+    min-width: 200px;
+    max-width: 350px;
+  }
+
+  &.filter-actions {
+    flex: 0 0 auto;
+  }
+
+  &.filter-total {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    min-width: 150px;
+  }
+}
+
+// ============================================
+// SELECT - FUNDO BRANCO FORÇADO
+// ============================================
+mat-form-field {
+  width: 100%;
+
+  ::ng-deep {
+    // Wrapper do campo
+    .mat-mdc-text-field-wrapper {
+      background: white !important;
+      border-radius: 8px !important;
+    }
+
+    // Infix (área interna)
+    .mat-mdc-form-field-infix {
+      background: white !important;
+      padding: 10px 12px !important;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+    }
+
+    // Outliner (borda)
+    .mat-mdc-form-field-outline {
+      background: white !important;
+      border-radius: 8px;
+
+      .mat-mdc-form-field-outline-start,
+      .mat-mdc-form-field-outline-end,
+      .mat-mdc-form-field-outline-gap {
+        background: white !important;
+      }
+    }
+
+    // Select
+    .mat-mdc-select {
+      background: white !important;
+      padding: 4px 0 !important;
+
+      .mat-mdc-select-value {
+        background: white !important;
+
+        .mat-mdc-select-value-text {
+          color: #1a1a2e;
+          font-size: 14px;
+          background: white !important;
+        }
+      }
+
+      .mat-mdc-select-arrow-wrapper {
+        background: white !important;
+        padding-right: 4px;
+      }
+
+      .mat-mdc-select-arrow {
+        color: #6c757d;
+      }
+    }
+
+    // Placeholder / Label
+    .mat-mdc-floating-label {
+      background: transparent !important;
+      color: #6c757d;
+    }
+
+    // ============================================
+    // SELECT PANEL (DROPDOWN)
+    // ============================================
+    .mat-mdc-select-panel {
+      background: white !important;
+      border-radius: 8px !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+      padding: 8px 0 !important;
+      max-height: 300px !important;
+      border: 1px solid #e9ecef !important;
+    }
+
+    // ============================================
+    // SELECT OPTIONS
+    // ============================================
+    .mat-mdc-option {
+      background: white !important;
+      padding: 8px 16px !important;
+      min-height: 40px !important;
+
+      &:hover {
+        background: #f8f9fa !important;
+      }
+
+      &.mat-mdc-option-active {
+        background: #e9ecef !important;
+      }
+
+      .mat-mdc-option-text {
+        padding-left: 4px;
+        color: #1a1a2e;
+        background: white !important;
+      }
+
+      &.mat-mdc-option-selected {
+        background: #e9ecef !important;
+
+        .mat-mdc-option-text {
+          color: #667eea;
+          font-weight: 600;
+        }
+      }
+    }
+  }
+}
+
+// ============================================
+// CLEAR BUTTON
+// ============================================
+.clear-btn {
+  height: 48px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-radius: 8px;
+  border: 1px solid #dc3545;
+  color: #dc3545;
+  background: white;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  font-size: 14px;
+  white-space: nowrap;
+
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+
+  &:hover {
+    background: #dc3545;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+// ============================================
+// TOTAL BADGE
+// ============================================
+.total-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: #e9ecef;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #495057;
+  white-space: nowrap;
+
+  mat-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+    color: #667eea;
+  }
+}
+
+// ============================================
+// TABLE
+// ============================================
+mat-card {
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.table-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+table {
+  width: 100%;
+  min-width: 800px;
+}
+
+th.mat-header-cell {
+  background: #f8f9fa;
+  font-weight: 600;
+  color: #495057;
+  font-size: 13px;
+  padding: 12px 16px;
+  border-bottom: 2px solid #e9ecef;
+}
+
+td.mat-cell {
+  padding: 12px 16px;
+  border-bottom: 1px solid #e9ecef;
+  vertical-align: middle;
+}
+
+.fw-bold {
+  font-weight: 600;
+  color: #1a1a2e;
+}
+
+.text-muted {
+  color: #6c757d !important;
+}
+
+.small {
+  font-size: 0.875rem;
+}
+
+// ============================================
+// STATUS BADGES
+// ============================================
+.status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+
+  &.status-draft {
+    background: #e9ecef;
+    color: #495057;
+  }
+  &.status-submitted {
+    background: #cce5ff;
+    color: #004085;
+  }
+  &.status-review {
+    background: #fff3cd;
+    color: #856404;
+  }
+  &.status-approved {
+    background: #d4edda;
+    color: #155724;
+  }
+  &.status-rejected {
+    background: #f8d7da;
+    color: #721c24;
+  }
+}
+
+// ============================================
+// PRIORITY BADGES
+// ============================================
+.priority-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+
+  &.priority-low {
+    background: #d4edda;
+    color: #155724;
+  }
+  &.priority-medium {
+    background: #fff3cd;
+    color: #856404;
+  }
+  &.priority-high {
+    background: #f8d7da;
+    color: #721c24;
+  }
+}
+
+// ============================================
+// STATE BADGE
+// ============================================
+.state-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  background: #e9ecef;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #495057;
+}
+
+// ============================================
+// ACTION BUTTONS
+// ============================================
+.text-center {
+  text-align: center;
+  white-space: nowrap;
+
+  .mat-icon-button {
+    margin: 0 2px;
+    width: 36px;
+    height: 36px;
+    line-height: 36px;
+
+    .mat-icon {
+      font-size: 20px;
+      width: 20px;
+      height: 20px;
+      line-height: 20px;
+    }
+
+    &:hover {
+      opacity: 0.8;
+      transform: scale(1.05);
+      transition: all 0.2s;
+    }
+  }
+
+  .color-primary {
+    color: #667eea;
+  }
+  .color-success {
+    color: #28a745;
+  }
+}
+
+// ============================================
+// EMPTY STATE
+// ============================================
+.empty-icon {
+  font-size: 64px;
+  width: 64px;
+  height: 64px;
+  color: #dee2e6;
+  display: block;
+  margin: 0 auto;
+}
+
+// ============================================
+// LOADING
+// ============================================
+.text-center.py-5 {
+  padding: 3rem 0;
+}
+
+.mx-auto {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+.mt-3 {
+  margin-top: 1rem !important;
+}
+
+// ============================================
+// RESPONSIVIDADE
+// ============================================
+@media (max-width: 768px) {
+  .analyst-dashboard-container {
+    padding: 0 8px;
+  }
+
+  .header-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .filters-card mat-card-content {
+    padding: 12px 16px;
+  }
+
+  .filters-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .filter-item {
+    &.filter-status {
+      flex: 1;
+      min-width: 100%;
+      max-width: 100%;
+    }
+
+    &.filter-actions {
+      flex: 1;
+      min-width: 100%;
+    }
+
+    &.filter-total {
+      flex: 1;
+      min-width: 100%;
+      justify-content: center;
+    }
+  }
+
+  .clear-btn {
+    width: 100%;
+    height: 44px;
+  }
+
+  td.mat-cell {
+    padding: 8px 12px;
+  }
+
+  th.mat-header-cell {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  .text-center .mat-icon-button {
+    width: 32px;
+    height: 32px;
+    line-height: 32px;
+
+    .mat-icon {
+      font-size: 18px;
+      width: 18px;
+      height: 18px;
+      line-height: 18px;
+    }
+  }
+
+  .total-badge {
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .status-badge, .priority-badge {
+    font-size: 10px;
+    padding: 2px 8px;
+  }
+
+  .state-badge {
+    font-size: 10px;
+    padding: 2px 8px;
+  }
+
+  .fw-bold {
+    font-size: 14px;
+  }
+
+  .total-badge {
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+}

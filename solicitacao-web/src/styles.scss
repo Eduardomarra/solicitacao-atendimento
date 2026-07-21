@@ -1,0 +1,66 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'ngx-toastr/toastr';
+
+// Material Icons fallback
+@import 'https://fonts.googleapis.com/icon?family=Material+Icons';
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Roboto', 'Helvetica Neue', sans-serif;
+  background-color: #f5f5f5;
+}
+
+// Material Icons
+.material-icons {
+  font-family: 'Material Icons';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+}
+
+.toast-container .ngx-toastr {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+}
+
+// Forçar background branco em todos os selects
+.mat-mdc-select-panel {
+  background: white !important;
+}
+
+.mat-mdc-option {
+  background: white !important;
+
+  &:hover {
+    background: #f8f9fa !important;
+  }
+}
+
+.mat-mdc-select-value {
+  background: white !important;
+}
+
+.mat-mdc-form-field-infix {
+  background: white !important;
+}
+
+.mat-mdc-text-field-wrapper {
+  background: white !important;
+}

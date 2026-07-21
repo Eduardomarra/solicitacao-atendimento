@@ -1,0 +1,174 @@
+<app-admin-header></app-admin-header>
+
+<div class="dashboard-container">
+  <div class="dashboard-content">
+    <div class="container-fluid p-4">
+      <!-- Header -->
+      <div class="header-actions d-flex justify-content-between align-items-center mb-4">
+        <div>
+          <h1 class="mb-0">Dashboard Administrativo</h1>
+          <p class="text-muted small">Visão geral do sistema</p>
+        </div>
+        <button mat-stroked-button color="primary" (click)="refresh()" [disabled]="isLoading">
+          <mat-icon>refresh</mat-icon>
+          Atualizar
+        </button>
+      </div>
+
+      <!-- Loading -->
+      <div *ngIf="isLoading" class="text-center py-5">
+        <mat-spinner diameter="40" class="mx-auto"></mat-spinner>
+        <p class="text-muted mt-3">Carregando estatísticas...</p>
+      </div>
+
+      <!-- Stats Cards -->
+      <div *ngIf="!isLoading" class="row g-4">
+        <!-- Total Usuários -->
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <mat-card class="stat-card" routerLink="/admin/users">
+            <mat-card-content>
+              <div class="stat-content">
+                <div class="stat-icon users">
+                  <mat-icon>people</mat-icon>
+                </div>
+                <div class="stat-info">
+                  <span class="stat-value">{{ stats.totalUsers }}</span>
+                  <span class="stat-label">Total de Usuários</span>
+                </div>
+              </div>
+              <div class="stat-details">
+                <span class="badge bg-primary">ADMIN: {{ stats.admins }}</span>
+                <span class="badge bg-warning">ANALYST: {{ stats.analysts }}</span>
+                <span class="badge bg-info">CLIENT: {{ stats.clients }}</span>
+              </div>
+            </mat-card-content>
+          </mat-card>
+        </div>
+
+        <!-- Total Solicitações -->
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <mat-card class="stat-card" routerLink="/admin/solicitations">
+            <mat-card-content>
+              <div class="stat-content">
+                <div class="stat-icon solicitations">
+                  <mat-icon>description</mat-icon>
+                </div>
+                <div class="stat-info">
+                  <span class="stat-value">{{ stats.totalSolicitations }}</span>
+                  <span class="stat-label">Total de Solicitações</span>
+                </div>
+              </div>
+            </mat-card-content>
+          </mat-card>
+        </div>
+
+        <!-- Em Análise -->
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <mat-card class="stat-card">
+            <mat-card-content>
+              <div class="stat-content">
+                <div class="stat-icon pending">
+                  <mat-icon>pending</mat-icon>
+                </div>
+                <div class="stat-info">
+                  <span class="stat-value">{{ stats.pendingSolicitations }}</span>
+                  <span class="stat-label">Em Análise</span>
+                </div>
+              </div>
+            </mat-card-content>
+          </mat-card>
+        </div>
+
+        <!-- Aprovadas -->
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <mat-card class="stat-card">
+            <mat-card-content>
+              <div class="stat-content">
+                <div class="stat-icon approved">
+                  <mat-icon>check_circle</mat-icon>
+                </div>
+                <div class="stat-info">
+                  <span class="stat-value">{{ stats.approvedSolicitations }}</span>
+                  <span class="stat-label">Aprovadas</span>
+                </div>
+              </div>
+            </mat-card-content>
+          </mat-card>
+        </div>
+
+        <!-- Rejeitadas -->
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <mat-card class="stat-card">
+            <mat-card-content>
+              <div class="stat-content">
+                <div class="stat-icon rejected">
+                  <mat-icon>cancel</mat-icon>
+                </div>
+                <div class="stat-info">
+                  <span class="stat-value">{{ stats.rejectedSolicitations }}</span>
+                  <span class="stat-label">Rejeitadas</span>
+                </div>
+              </div>
+            </mat-card-content>
+          </mat-card>
+        </div>
+
+        <!-- Em Revisão -->
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <mat-card class="stat-card">
+            <mat-card-content>
+              <div class="stat-content">
+                <div class="stat-icon review">
+                  <mat-icon>rate_review</mat-icon>
+                </div>
+                <div class="stat-info">
+                  <span class="stat-value">{{ stats.inReviewSolicitations }}</span>
+                  <span class="stat-label">Em Revisão</span>
+                </div>
+              </div>
+            </mat-card-content>
+          </mat-card>
+        </div>
+
+        <!-- Cobertura -->
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <mat-card class="stat-card" routerLink="/admin/coverage">
+            <mat-card-content>
+              <div class="stat-content">
+                <div class="stat-icon coverage">
+                  <mat-icon>place</mat-icon>
+                </div>
+                <div class="stat-info">
+                  <span class="stat-value">{{ stats.analysts }}</span>
+                  <span class="stat-label">Analistas</span>
+                </div>
+              </div>
+              <div class="stat-details">
+                <span class="text-muted small">Gerenciar cobertura</span>
+              </div>
+            </mat-card-content>
+          </mat-card>
+        </div>
+
+        <!-- Ações Rápidas -->
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <mat-card class="stat-card action-card">
+            <mat-card-content>
+              <div class="quick-actions">
+                <h4 class="mb-3">Ações Rápidas</h4>
+                <button mat-raised-button color="primary" class="w-100 mb-2" routerLink="/admin/users">
+                  <mat-icon>person_add</mat-icon>
+                  Criar Usuário
+                </button>
+                <button mat-raised-button color="accent" class="w-100" routerLink="/admin/coverage">
+                  <mat-icon>settings</mat-icon>
+                  Configurar Cobertura
+                </button>
+              </div>
+            </mat-card-content>
+          </mat-card>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

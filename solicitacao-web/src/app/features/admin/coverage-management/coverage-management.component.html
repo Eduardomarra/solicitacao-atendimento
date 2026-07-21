@@ -1,0 +1,152 @@
+<app-admin-header [showBackButton]="true" backRoute="/admin"></app-admin-header>
+
+<div class="coverage-container">
+  <div class="container-fluid p-4">
+    <div class="header-actions d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h1 class="mb-0">Cobertura dos Analistas</h1>
+        <p class="text-muted small">Configure quais estados cada analista pode atender</p>
+      </div>
+      <div class="d-flex gap-2">
+        <button mat-stroked-button color="primary" routerLink="/admin">
+          <mat-icon>dashboard</mat-icon>
+          Dashboard
+        </button>
+        <button mat-stroked-button color="primary" (click)="refreshCoverage()" [disabled]="isLoading">
+          <mat-icon>refresh</mat-icon>
+          Recarregar
+        </button>
+      </div>
+    </div>
+
+    <!-- Loading -->
+    <div *ngIf="isLoading" class="text-center py-5">
+      <mat-spinner diameter="40" class="mx-auto"></mat-spinner>
+      <p class="text-muted mt-3">Carregando dados...</p>
+    </div>
+
+    <!-- Conteúdo -->
+    <div *ngIf="!isLoading">
+      <mat-card>
+        <mat-card-header>
+          <mat-card-title>Configurar Cobertura</mat-card-title>
+          <mat-card-subtitle>Selecione os estados que cada analista pode atender</mat-card-subtitle>
+        </mat-card-header>
+
+        <mat-card-content>
+          <form [formGroup]="coverageForm" class="row g-3">
+            <div class="col-md-4">
+              <mat-form-field appearance="outline" class="w-100">
+                <mat-label>Analista</mat-label>
+                <mat-select formControlName="analystId" (selectionChange)="onAnalystChange()">
+                  <mat-option *ngFor="let analyst of analysts" [value]="analyst.id">
+                    {{ analyst.name }} ({{ analyst.email }})
+                  </mat-option>
+                </mat-select>
+                <mat-error *ngIf="coverageForm.get('analystId')?.hasError('required')">
+                  Selecione um analista
+                </mat-error>
+              </mat-form-field>
+            </div>
+
+            <div class="col-md-6">
+              <mat-form-field appearance="outline" class="w-100">
+                <mat-label>Estados</mat-label>
+                <mat-select formControlName="states" multiple>
+                  <mat-option *ngFor="let uf of ufList" [value]="uf">
+                    {{ uf }}
+                  </mat-option>
+                </mat-select>
+                <mat-error *ngIf="coverageForm.get('states')?.hasError('required')">
+                  Selecione pelo menos um estado
+                </mat-error>
+              </mat-form-field>
+            </div>
+
+            <div class="col-md-2 d-flex align-items-end">
+              <button
+                mat-raised-button
+                color="primary"
+                class="w-100"
+                (click)="saveCoverage()"
+                [disabled]="coverageForm.invalid || isSaving">
+                <span *ngIf="!isSaving">Salvar</span>
+                <span *ngIf="isSaving">Salvando...</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Estados selecionados -->
+          <div class="mt-3" *ngIf="coverageForm.get('states')?.value?.length > 0">
+            <p class="text-muted small mb-1">Estados selecionados:</p>
+            <div class="d-flex flex-wrap gap-1">
+              <span class="state-chip" *ngFor="let state of coverageForm.get('states')?.value">
+                {{ state }}
+                <mat-icon class="remove-chip" (click)="removeState(state)">close</mat-icon>
+              </span>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Tabela de cobertura -->
+      <mat-card class="mt-4">
+        <mat-card-header>
+          <mat-card-title>Analistas e suas Coberturas</mat-card-title>
+          <mat-card-subtitle>Visualize a cobertura atual de cada analista</mat-card-subtitle>
+        </mat-card-header>
+
+        <mat-card-content>
+          <div class="table-responsive" *ngIf="analystCoverageData.length > 0">
+            <table mat-table [dataSource]="analystCoverageData" class="w-100">
+              <ng-container matColumnDef="name">
+                <th mat-header-cell *matHeaderCellDef> Analista </th>
+                <td mat-cell *matCellDef="let item">
+                  <div class="d-flex align-items-center gap-2">
+                    <div class="avatar">{{ item.name.charAt(0) }}</div>
+                    <div>
+                      <div class="fw-bold">{{ item.name }}</div>
+                      <div class="text-muted small">{{ item.email }}</div>
+                    </div>
+                  </div>
+                </td>
+              </ng-container>
+
+              <ng-container matColumnDef="email">
+                <th mat-header-cell *matHeaderCellDef> Email </th>
+                <td mat-cell *matCellDef="let item"> {{ item.email }} </td>
+              </ng-container>
+
+              <ng-container matColumnDef="states">
+                <th mat-header-cell *matHeaderCellDef> Estados Cobertos </th>
+                <td mat-cell *matCellDef="let item">
+                  <span class="state-badge" *ngFor="let state of item.states">
+                    {{ state }}
+                  </span>
+                  <span *ngIf="!item.states || item.states.length === 0" class="text-muted">
+                    Nenhum estado configurado
+                  </span>
+                </td>
+              </ng-container>
+
+              <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+              <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+              <tr class="mat-row" *matNoDataRow>
+                <td class="mat-cell text-center p-4" [attr.colspan]="displayedColumns.length">
+                  <mat-icon class="empty-icon">inbox</mat-icon>
+                  <p class="text-muted">Nenhum analista encontrado</p>
+                </td>
+              </tr>
+            </table>
+          </div>
+
+          <div *ngIf="analystCoverageData.length === 0 && !isLoading" class="text-center py-4">
+            <mat-icon class="empty-icon">people_outline</mat-icon>
+            <p class="text-muted">Nenhum analista encontrado. Crie um analista primeiro.</p>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>

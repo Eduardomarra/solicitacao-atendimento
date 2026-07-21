@@ -1,0 +1,103 @@
+<h2 mat-dialog-title>
+  <mat-icon class="dialog-icon">analytics</mat-icon>
+  Análise de Solicitação
+</h2>
+
+<mat-dialog-content>
+  <!-- Verificar se os dados existem -->
+  <div *ngIf="!data" class="text-center py-4">
+    <mat-icon class="empty-icon">error_outline</mat-icon>
+    <p class="text-muted mt-3">Erro ao carregar dados da solicitação</p>
+  </div>
+
+  <!-- Informações da Solicitação -->
+  <div *ngIf="data" class="solicitation-info mb-4">
+    <div class="row g-2">
+      <div class="col-12">
+        <strong>Título:</strong> {{ data?.title || 'Sem título' }}
+      </div>
+      <div class="col-md-6">
+        <strong>Cliente:</strong> {{ data?.clientName || data?.clientId || '-' }}
+      </div>
+      <div class="col-md-6">
+        <strong>Status:</strong>
+        <span class="status-badge" [ngClass]="getStatusClass(data?.status)">
+          {{ getStatusLabel(data?.status) }}
+        </span>
+      </div>
+      <div class="col-md-6">
+        <strong>UF:</strong> {{ data?.state || '-' }}
+      </div>
+      <div class="col-md-6">
+        <strong>Prioridade:</strong>
+        <span class="priority-badge" [ngClass]="getPriorityClass(data?.priority)">
+          {{ getPriorityLabel(data?.priority) }}
+        </span>
+      </div>
+      <div class="col-12" *ngIf="data?.description">
+        <strong>Descrição:</strong>
+        <p class="text-muted small mb-0">{{ data.description }}</p>
+      </div>
+      <div class="col-md-6" *ngIf="data?.createdAt">
+        <strong>Criado em:</strong>
+        <span class="text-muted small">{{ formatDate(data.createdAt) }}</span>
+      </div>
+      <div class="col-md-6" *ngIf="data?.estimatedValue">
+        <strong>Valor Estimado:</strong>
+        <span class="text-muted small">{{ formatCurrency(data.estimatedValue) }}</span>
+      </div>
+    </div>
+  </div>
+
+  <mat-divider *ngIf="data" class="mb-4"></mat-divider>
+
+  <!-- Formulário de Análise -->
+  <form *ngIf="data" [formGroup]="form">
+    <div class="row g-3">
+      <div class="col-12">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Decisão</mat-label>
+          <mat-select formControlName="decision">
+            <mat-option value="APPROVE">
+              <mat-icon class="approve-icon">check_circle</mat-icon>
+              Aprovar
+            </mat-option>
+            <mat-option value="REJECT">
+              <mat-icon class="reject-icon">cancel</mat-icon>
+              Rejeitar
+            </mat-option>
+          </mat-select>
+          <mat-error *ngIf="hasError('decision')">
+            {{ getErrorMessage('decision') }}
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="col-12">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Comentário</mat-label>
+          <textarea matInput formControlName="comment" rows="4"
+                    placeholder="Digite o comentário sobre a decisão..."></textarea>
+          <mat-error *ngIf="hasError('comment')">
+            {{ getErrorMessage('comment') }}
+          </mat-error>
+          <mat-hint align="end">
+            {{ form.get('comment')?.value?.length || 0 }}/1000
+          </mat-hint>
+        </mat-form-field>
+      </div>
+    </div>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button type="button" (click)="onCancel()" [disabled]="isSubmitting">
+    Cancelar
+  </button>
+  <button mat-raised-button color="primary" (click)="onSubmit()"
+          [disabled]="!data || form.invalid || isSubmitting">
+    <mat-spinner *ngIf="isSubmitting" diameter="20" class="spinner-inline"></mat-spinner>
+    <span *ngIf="!isSubmitting">Confirmar Análise</span>
+    <span *ngIf="isSubmitting">Processando...</span>
+  </button>
+</mat-dialog-actions>

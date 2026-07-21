@@ -1,0 +1,188 @@
+.user-management-container {
+  margin-top: 64px;
+  min-height: calc(100vh - 64px);
+  background: #f5f7fa;
+}
+
+.header-actions {
+  h1 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #1a1a2e;
+  }
+
+  .text-muted {
+    color: #6c757d;
+    font-size: 14px;
+  }
+}
+
+.filters-card {
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+
+  mat-card-content {
+    padding: 16px 24px;
+  }
+}
+
+.table-responsive {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+}
+
+th.mat-header-cell {
+  color: #495057;
+  font-weight: 600;
+  background: #f8f9fa;
+  font-size: 13px;
+}
+
+td.mat-cell {
+  padding: 12px 16px;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.user-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  .avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .fw-bold {
+    font-weight: 600;
+    color: #1a1a2e;
+  }
+
+  .text-muted {
+    color: #6c757d;
+    font-size: 12px;
+  }
+}
+
+.role-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+
+  &.admin {
+    background: #dc3545;
+    color: white;
+  }
+  &.analyst {
+    background: #fd7e14;
+    color: white;
+  }
+  &.client {
+    background: #0dcaf0;
+    color: #000;
+  }
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+
+  &.active {
+    background: #d4edda;
+    color: #155724;
+  }
+  &.inactive {
+    background: #f8d7da;
+    color: #721c24;
+  }
+}
+
+.empty-icon {
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+  color: #dee2e6;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.p-0 {
+  padding: 0 !important;
+}
+
+.p-4 {
+  padding: 1.5rem !important;
+}
+
+.w-100 {
+  width: 100%;
+}
+
+.mb-0 {
+  margin-bottom: 0 !important;
+}
+
+.mb-4 {
+  margin-bottom: 1.5rem !important;
+}
+
+.mt-3 {
+  margin-top: 1rem !important;
+}
+
+.d-flex {
+  display: flex;
+}
+
+.align-items-center {
+  align-items: center;
+}
+
+.justify-content-between {
+  justify-content: space-between;
+}
+
+.g-3 {
+  gap: 1rem;
+}
+
+.small {
+  font-size: 0.875rem;
+}
+
+// Responsividade
+@media (max-width: 768px) {
+  .header-actions {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 12px;
+  }
+
+  .filters-card mat-card-content {
+    padding: 12px 16px;
+  }
+
+  .user-management-container {
+    padding: 0 8px;
+  }
+}

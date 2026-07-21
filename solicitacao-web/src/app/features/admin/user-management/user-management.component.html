@@ -1,0 +1,146 @@
+<app-admin-header [showBackButton]="true" backRoute="/admin"></app-admin-header>
+
+<div class="user-management-container">
+  <div class="container-fluid p-4">
+    <!-- Header -->
+    <div class="header-actions d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h1 class="mb-0">Gerenciar Usuários</h1>
+        <p class="text-muted small">Gerencie todos os usuários do sistema</p>
+      </div>
+      <div class="d-flex gap-2">
+        <button mat-stroked-button color="primary" routerLink="/admin">
+          <mat-icon>dashboard</mat-icon>
+          Dashboard
+        </button>
+        <button mat-raised-button color="primary" (click)="openCreateUser()">
+          <mat-icon>add</mat-icon>
+          Novo Usuário
+        </button>
+      </div>
+    </div>
+
+    <!-- Filtros -->
+    <mat-card class="filters-card mb-4">
+      <mat-card-content>
+        <form [formGroup]="filterForm" class="row g-3">
+          <div class="col-md-4">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Buscar</mat-label>
+              <input matInput formControlName="search" placeholder="Nome ou email">
+              <mat-icon matSuffix>search</mat-icon>
+            </mat-form-field>
+          </div>
+          <div class="col-md-3">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Role</mat-label>
+              <mat-select formControlName="role">
+                <mat-option value="">Todas</mat-option>
+                <mat-option value="ADMIN">ADMIN</mat-option>
+                <mat-option value="ANALYST">ANALYST</mat-option>
+                <mat-option value="CLIENT">CLIENT</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+          <div class="col-md-3">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Status</mat-label>
+              <mat-select formControlName="status">
+                <mat-option value="">Todos</mat-option>
+                <mat-option value="true">Ativo</mat-option>
+                <mat-option value="false">Inativo</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+          <div class="col-md-2 d-flex align-items-end">
+            <button mat-stroked-button (click)="clearFilters()" class="w-100">
+              <mat-icon>clear</mat-icon>
+              Limpar
+            </button>
+          </div>
+        </form>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Tabela -->
+    <mat-card>
+      <mat-card-content class="p-0">
+        <div class="table-responsive">
+          <table mat-table [dataSource]="filteredUsers" class="w-100">
+
+            <ng-container matColumnDef="name">
+              <th mat-header-cell *matHeaderCellDef> Nome </th>
+              <td mat-cell *matCellDef="let user">
+                <div class="user-name">
+                  <div class="avatar">{{ user.name.charAt(0) }}</div>
+                  <div>
+                    <div class="fw-bold">{{ user.name }}</div>
+                    <div class="text-muted small">{{ user.email }}</div>
+                  </div>
+                </div>
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="role">
+              <th mat-header-cell *matHeaderCellDef> Role </th>
+              <td mat-cell *matCellDef="let user">
+                <span class="role-badge" [ngClass]="getRoleClass(user.role)">
+                  {{ getRoleLabel(user.role) }}
+                </span>
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="enabled">
+              <th mat-header-cell *matHeaderCellDef> Status </th>
+              <td mat-cell *matCellDef="let user">
+                <span class="status-badge" [ngClass]="user.enabled ? 'active' : 'inactive'">
+                  {{ user.enabled ? 'Ativo' : 'Inativo' }}
+                </span>
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="createdAt">
+              <th mat-header-cell *matHeaderCellDef> Criado em </th>
+              <td mat-cell *matCellDef="let user">
+                {{ formatDate(user.createdAt) }}
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="actions">
+              <th mat-header-cell *matHeaderCellDef class="text-center"> Ações </th>
+              <td mat-cell *matCellDef="let user" class="text-center">
+                <button mat-icon-button color="primary" (click)="editUser(user)" matTooltip="Editar">
+                  <mat-icon>edit</mat-icon>
+                </button>
+                <button mat-icon-button [color]="user.enabled ? 'warn' : 'accent'" (click)="toggleUserStatus(user)" matTooltip="{{ user.enabled ? 'Desabilitar' : 'Habilitar' }}">
+                  <mat-icon>{{ user.enabled ? 'block' : 'check_circle' }}</mat-icon>
+                </button>
+                <button mat-icon-button color="warn" (click)="deleteUser(user)" matTooltip="Excluir">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+            <tr class="mat-row" *matNoDataRow>
+              <td class="mat-cell text-center p-4" [attr.colspan]="displayedColumns.length">
+                <mat-icon class="empty-icon">inbox</mat-icon>
+                <p class="text-muted">Nenhum usuário encontrado</p>
+              </td>
+            </tr>
+          </table>
+        </div>
+
+        <mat-paginator
+          [length]="totalUsers"
+          [pageSize]="pageSize"
+          [pageSizeOptions]="[5, 10, 25, 50]"
+          (page)="onPageChange($event)"
+          showFirstLastButtons>
+        </mat-paginator>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

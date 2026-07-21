@@ -1,0 +1,155 @@
+<app-admin-header [showBackButton]="true" backRoute="/admin"></app-admin-header>
+
+<div class="solicitation-container">
+  <div class="container-fluid p-4">
+    <!-- Header -->
+    <div class="header-actions d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h1 class="mb-0">Solicitações</h1>
+        <p class="text-muted small">Gerencie todas as solicitações do sistema</p>
+      </div>
+      <div class="d-flex gap-2">
+        <button mat-stroked-button routerLink="/admin">
+          <mat-icon>dashboard</mat-icon>
+          Dashboard
+        </button>
+        <button mat-raised-button color="primary" (click)="openCreateSolicitation()">
+          <mat-icon>add</mat-icon>
+          Nova Solicitação
+        </button>
+      </div>
+    </div>
+
+    <!-- Filtros -->
+    <mat-card class="filters-card mb-4">
+      <mat-card-content>
+        <form [formGroup]="filterForm" class="row g-3">
+          <div class="col-md-3">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Status</mat-label>
+              <mat-select formControlName="status">
+                <mat-option value="">Todos</mat-option>
+                <mat-option value="DRAFT">Rascunho</mat-option>
+                <mat-option value="SUBMITTED">Enviado</mat-option>
+                <mat-option value="IN_REVIEW">Em Análise</mat-option>
+                <mat-option value="APPROVED">Aprovado</mat-option>
+                <mat-option value="REJECTED">Rejeitado</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+          <div class="col-md-2">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>UF</mat-label>
+              <mat-select formControlName="state">
+                <mat-option value="">Todas</mat-option>
+                <mat-option *ngFor="let uf of ufList" [value]="uf">{{ uf }}</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+          <div class="col-md-2 d-flex align-items-end">
+            <button mat-stroked-button (click)="clearFilters()" class="w-100">
+              <mat-icon>clear</mat-icon>
+              Limpar
+            </button>
+          </div>
+          <div class="col-md-5 d-flex align-items-end justify-content-end gap-2">
+            <button mat-raised-button color="primary" (click)="loadSolicitations()">
+              <mat-icon>search</mat-icon>
+              Buscar
+            </button>
+          </div>
+        </form>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Tabela -->
+    <mat-card>
+      <mat-card-content class="p-0">
+        <div *ngIf="isLoading" class="text-center py-4">
+          <mat-spinner diameter="40" class="mx-auto"></mat-spinner>
+          <p class="text-muted mt-3">Carregando solicitações...</p>
+        </div>
+
+        <div *ngIf="!isLoading" class="table-responsive">
+          <table mat-table [dataSource]="dataSource" class="w-100">
+            <ng-container matColumnDef="title">
+              <th mat-header-cell *matHeaderCellDef> Título </th>
+              <td mat-cell *matCellDef="let item">
+                <a [routerLink]="['/admin/solicitations', item.id]" class="solicitation-link">
+                  {{ item.title || 'Sem título' }}
+                </a>
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="clientName">
+              <th mat-header-cell *matHeaderCellDef> Cliente </th>
+              <td mat-cell *matCellDef="let item"> {{ item.clientName || '-' }} </td>
+            </ng-container>
+
+            <ng-container matColumnDef="status">
+              <th mat-header-cell *matHeaderCellDef> Status </th>
+              <td mat-cell *matCellDef="let item">
+                <span class="status-badge" [ngClass]="getStatusClass(item.status)">
+                  {{ getStatusLabel(item.status) }}
+                </span>
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="state">
+              <th mat-header-cell *matHeaderCellDef> UF </th>
+              <td mat-cell *matCellDef="let item">
+                <span class="state-badge">{{ item.state || '-' }}</span>
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="priority">
+              <th mat-header-cell *matHeaderCellDef> Prioridade </th>
+              <td mat-cell *matCellDef="let item">
+                <span class="priority-badge" [ngClass]="getPriorityClass(item.priority)">
+                  {{ item.priority || '-' }}
+                </span>
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="createdAt">
+              <th mat-header-cell *matHeaderCellDef> Criado em </th>
+              <td mat-cell *matCellDef="let item"> {{ formatDate(item.createdAt) }} </td>
+            </ng-container>
+
+            <ng-container matColumnDef="actions">
+              <th mat-header-cell *matHeaderCellDef class="text-center"> Ações </th>
+              <td mat-cell *matCellDef="let item" class="text-center">
+                <button mat-icon-button color="primary" [routerLink]="['/admin/solicitations', item.id]"
+                  matTooltip="Ver detalhes">
+                  <mat-icon>visibility</mat-icon>
+                </button>
+                <button mat-icon-button color="primary" (click)="editSolicitation(item)" *ngIf="canEdit(item)"
+                  matTooltip="Editar">
+                  <mat-icon>edit</mat-icon>
+                </button>
+                <button mat-icon-button color="warn" (click)="deleteSolicitation(item)" *ngIf="canDelete(item)"
+                  matTooltip="Excluir">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+            <tr class="mat-row" *matNoDataRow>
+              <td class="mat-cell text-center p-4" [attr.colspan]="displayedColumns.length">
+                <mat-icon class="empty-icon">inbox</mat-icon>
+                <p class="text-muted">Nenhuma solicitação encontrada</p>
+              </td>
+            </tr>
+          </table>
+        </div>
+
+        <mat-paginator [length]="totalElements" [pageSize]="pageSize" [pageSizeOptions]="[5, 10, 25, 50]"
+          (page)="onPageChange($event)" showFirstLastButtons>
+        </mat-paginator>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

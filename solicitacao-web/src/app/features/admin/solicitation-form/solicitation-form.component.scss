@@ -1,0 +1,97 @@
+.dialog-icon {
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+.w-100 {
+  width: 100%;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -8px;
+}
+
+.col-12 {
+  flex: 0 0 100%;
+  padding: 0 8px;
+}
+
+.col-md-4 {
+  flex: 0 0 33.333%;
+  padding: 0 8px;
+}
+
+.col-md-6 {
+  flex: 0 0 50%;
+  padding: 0 8px;
+}
+
+.g-3 {
+  gap: 16px 0;
+}
+
+.section-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #495057;
+  margin: 8px 0 4px 8px;
+  border-bottom: 2px solid #e9ecef;
+  padding-bottom: 4px;
+}
+
+.terms-text {
+  font-size: 14px;
+  color: #495057;
+}
+
+.text-muted {
+  color: #6c757d;
+}
+
+.small {
+  font-size: 12px;
+}
+
+.info-icon {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+  margin-right: 4px;
+  color: #667eea;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.py-4 {
+  padding: 1.5rem 0;
+}
+
+.mx-auto {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.mt-3 {
+  margin-top: 1rem;
+}
+
+.mt-1 {
+  margin-top: 0.25rem;
+}
+
+.spinner-inline {
+  display: inline-block;
+  margin-right: 8px;
+}
+
+// Responsividade
+@media (max-width: 768px) {
+  .col-md-4, .col-md-6 {
+    flex: 0 0 100%;
+  }
+}

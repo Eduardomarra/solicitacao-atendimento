@@ -1,0 +1,153 @@
+.dialog-icon {
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+.w-100 {
+  width: 100%;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -8px;
+}
+
+.col-12 {
+  flex: 0 0 100%;
+  padding: 0 8px;
+}
+
+.col-md-6 {
+  flex: 0 0 50%;
+  padding: 0 8px;
+}
+
+.g-2 {
+  gap: 8px 0;
+}
+
+.g-3 {
+  gap: 16px 0;
+}
+
+.mb-0 {
+  margin-bottom: 0;
+}
+
+.mb-4 {
+  margin-bottom: 1.5rem;
+}
+
+.text-muted {
+  color: #6c757d;
+}
+
+.small {
+  font-size: 0.875rem;
+}
+
+// Informações da solicitação
+.solicitation-info {
+  padding: 16px 20px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border-left: 4px solid #667eea;
+
+  strong {
+    color: #495057;
+    font-size: 14px;
+  }
+
+  .text-muted {
+    font-size: 14px;
+  }
+}
+
+// Status Badge
+.status-badge {
+  display: inline-block;
+  padding: 2px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+
+  &.status-submitted {
+    background: #cce5ff;
+    color: #004085;
+  }
+  &.status-review {
+    background: #fff3cd;
+    color: #856404;
+  }
+  &.status-approved {
+    background: #d4edda;
+    color: #155724;
+  }
+  &.status-rejected {
+    background: #f8d7da;
+    color: #721c24;
+  }
+  &.status-draft {
+    background: #e9ecef;
+    color: #495057;
+  }
+}
+
+// Priority Badge
+.priority-badge {
+  display: inline-block;
+  padding: 2px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+
+  &.low {
+    background: #d4edda;
+    color: #155724;
+  }
+  &.medium {
+    background: #fff3cd;
+    color: #856404;
+  }
+  &.high {
+    background: #f8d7da;
+    color: #721c24;
+  }
+}
+
+// Icons de decisão
+.approve-icon {
+  color: #28a745;
+  vertical-align: middle;
+  margin-right: 4px;
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.reject-icon {
+  color: #dc3545;
+  vertical-align: middle;
+  margin-right: 4px;
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+// Spinner inline
+.spinner-inline {
+  display: inline-block;
+  margin-right: 8px;
+}
+
+// Responsividade
+@media (max-width: 768px) {
+  .col-md-6 {
+    flex: 0 0 100%;
+  }
+
+  .solicitation-info {
+    padding: 12px 16px;
+  }
+}
